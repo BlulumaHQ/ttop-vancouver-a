@@ -1,122 +1,12 @@
 import { useSiteLanguage, LocalizedText, Link } from "@/lib/i18n";
 
-import { useEffect, useState } from "react";
+import { EditorialHero } from "@/components/site/EditorialHero";
 import { OrderButton, OutlineButton } from "@/components/site/OrderButton";
-import { CodeChip, RuleRedBlue, Seal } from "@/components/site/CodeChip";
+import { CodeChip, Seal } from "@/components/site/CodeChip";
 import { Section, SectionHead } from "@/components/site/Section";
 import { ADDRESS, GOOGLE_REVIEWS, HOURS, PHONE, PHONE_TEL, MAP_URL } from "@/lib/site";
 
 
-
-const HERO_SLIDES = [
-  {
-    eyebrow: "Taiwan Taipei Original Pot",
-    titleTop: "Old-world",
-    titleTopItalic: true,
-    titleRest: (
-      <>
-        <LocalizedText value={" "} /><LocalizedText value={"flavour."} /><br /><LocalizedText value={"Maximum"} /><br /><LocalizedText value={"authenticity. "} /></>
-    ),
-    body: "Our signature Chicken Pot is simmered in Hua Diao wine sauce with fresh vegetables, mushrooms and hand-picked add-ons — a bubbling centrepiece that turns any table into a Taiwanese feast.",
-    image: "/images/hero-chicken-pot-spread.webp",
-    imageAlt: "TTOP Hua Diao Chicken Pot with fresh add-ons",
-    primaryLabel: "Order Online",
-    secondaryHref: "/menu",
-    secondaryLabel: "View Menu",
-    frame: "blue" as const,
-  },
-  {
-    eyebrow: "The Classic Taiwanese Bento",
-    titleTop: "Crispy",
-    titleTopItalic: true,
-    titleRest: (
-      <>
-        <LocalizedText value={" "} /><LocalizedText value={"chicken."} /><br /><LocalizedText value={"Three sides."} /><br /><LocalizedText value={"One bento. "} /></>
-    ),
-    body: "Golden deep-fried chicken leg over jasmine rice with marinated egg, seasonal greens and Taiwanese noodles — the bento that tastes like Taipei lunch hour.",
-    image: "/images/hero-fried-chicken-bento.webp",
-    imageAlt: "Deep-fried chicken leg bento with three Taiwanese sides",
-    primaryLabel: "Order a Bento",
-    secondaryHref: "/menu",
-    secondaryLabel: "See the Menu",
-    frame: "red" as const,
-  },
-];
-
-function HeroSlider() {
-  const { locale, t, href } = useSiteLanguage();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % HERO_SLIDES.length), 7000);
-    return () => clearInterval(id);
-  }, []);
-  const slide = HERO_SLIDES[i];
-  return (
-    <section className="relative overflow-hidden bg-[#faf6ef]">
-      <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
-        <div className="pointer-events-none absolute left-2 top-24 hidden lg:block" aria-hidden="true">
-          <div className="font-display text-[11px] font-black leading-[1.1] tracking-[0.5em] text-[#1d418f]/25 [writing-mode:vertical-rl]"><LocalizedText value={" HUA · DIAO · CHICKEN "} /></div>
-        </div>
-        <div className="relative flex flex-col justify-center lg:pl-14">
-          <div className="mb-6 flex items-center gap-3">
-            <RuleRedBlue className="w-16" />
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ca3134]">
-              <LocalizedText value={slide.eyebrow} />
-            </span>
-          </div>
-          <h1 className="font-display text-[44px] font-black leading-[1.02] text-[#1d418f] md:text-[64px] lg:text-[76px]">
-            {locale !== "en" ? <><em className="font-normal italic text-brand-red">{t(i === 0 ? "Classic Taiwanese flavour" : "Crispy chicken leg")}</em><br />{t(i === 0 ? "Authentic chicken pot" : "A bento with three sides")}</> : <><LocalizedText value={slide.titleTopItalic ? (
-              <em className="font-normal italic text-[#ca3134]"><LocalizedText value={slide.titleTop} /></em>
-            ) : (
-              slide.titleTop
-            )} />
-            <LocalizedText value={slide.titleRest} />
-            </>}
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#17233f]/80 md:text-lg">
-            <LocalizedText value={slide.body} />
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <OrderButton size="lg"><LocalizedText value={slide.primaryLabel} /></OrderButton>
-            <OutlineButton href={href(slide.secondaryHref)}><LocalizedText value={slide.secondaryLabel} /></OutlineButton>
-          </div>
-          {/* Slide dots */}
-          <div className="mt-10 flex items-center gap-3">
-            <LocalizedText value={HERO_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                aria-label={t(`Go to slide ${idx + 1}`)}
-                onClick={() => setI(idx)}
-                className={`h-[3px] transition-all ${
-                  idx === i ? "w-10 bg-[#ca3134]" : "w-6 bg-[#1d418f]/30 hover:bg-[#1d418f]/60"
-                }`}
-              />
-            ))} />
-            <span className="ml-2 font-display text-xs font-bold tracking-widest text-[#1d418f]/60 tabular">
-              <LocalizedText value={String(i + 1).padStart(2, "0")} /><LocalizedText value={" / "} /><LocalizedText value={String(HERO_SLIDES.length).padStart(2, "0")} />
-            </span>
-          </div>
-        </div>
-        <div className="relative min-h-[360px] lg:min-h-0">
-          <div
-            className={`absolute -inset-3 border ${
-              slide.frame === "red" ? "border-[#ca3134]/60" : "border-[#1d418f]/30"
-            }`}
-            aria-hidden="true"
-          />
-          <img
-            key={slide.image}
-            src={slide.image}
-            alt={t(slide.imageAlt)}
-            width={1200}
-            height={1200}
-            className="relative block h-full min-h-[360px] w-full object-cover"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const PATHWAYS = [
   {
@@ -156,7 +46,7 @@ export function Home() {
   const { t, href } = useSiteLanguage();
   return (
     <>
-      <HeroSlider />
+      <EditorialHero />
 
       {/* PATHWAYS */}
       <Section tone="white">
