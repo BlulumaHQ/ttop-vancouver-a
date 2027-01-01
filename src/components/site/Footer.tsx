@@ -216,7 +216,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-[11px] text-white/70 md:flex-row lg:px-8">
           <p><LocalizedText value={"© 2026 TTOP Chicken. All rights reserved."} /></p>
           <p>
-            <a href={href("https://bluluma.com")} target="_blank" rel="noopener noreferrer" className="underline hover:text-white"><LocalizedText value={"Web Design by Bluluma"} /></a>
+            <LocalizedText value={"Web Design by"} />{" "}<a href={href("https://bluluma.com")} target="_blank" rel="nofollow noopener noreferrer" className="underline hover:text-white">Bluluma</a>
           </p>
         </div>
       </div>
